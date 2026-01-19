@@ -275,11 +275,17 @@ def health():
 
 
 if __name__ == '__main__':
+    import os
+    
     print("=" * 50)
     print("图片/视频去水印工具")
     print("=" * 50)
-    print("访问 http://localhost:5000 使用工具")
-    print("按 Ctrl+C 停止服务器")
+    
+    # 从环境变量获取端口，如果没有则使用默认端口 5000
+    port = int(os.environ.get('PORT', 5000))
+    
+    print(f"服务器启动在端口: {port}")
     print("=" * 50)
     
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    # Render 生产环境使用 debug=False
+    app.run(debug=False, host='0.0.0.0', port=port)
