@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身记录管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 登录/注册界面 -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-box">
+            <h1>💪 健身记录管理系统</h1>
+            
+            <!-- 登录表单 -->
+            <div id="login-form" class="auth-form active">
+                <h2>登录</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-username">用户名</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">登录</button>
+                </form>
+                <p class="auth-switch">还没有账号？<a href="#" id="show-register">立即注册</a></p>
+            </div>
+
+            <!-- 注册表单 -->
+            <div id="register-form" class="auth-form">
+                <h2>注册</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="register-username">用户名</label>
+                        <input type="text" id="register-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">密码</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">确认密码</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">注册</button>
+                </form>
+                <p class="auth-switch">已有账号？<a href="#" id="show-login">立即登录</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用界面 -->
+    <div id="app-container" class="app-container hidden">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <h1>💪 我的健身记录</h1>
+            <div class="user-info">
+                <span id="current-user"></span>
+                <button id="logout-btn" class="btn btn-secondary">退出</button>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 导航标签 -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="records">训练记录</button>
+                <button class="tab-btn" data-tab="exercises">动作库</button>
+                <button class="tab-btn" data-tab="stats">数据统计</button>
+            </nav>
+
+            <!-- 训练记录标签页 -->
+            <div id="records-tab" class="tab-content active">
+                <div class="section-header">
+                    <h2>训练记录</h2>
+                    <button id="add-record-btn" class="btn btn-primary">+ 添加记录</button>
+                </div>
+                
+                <!-- 记录列表 -->
+                <div id="records-list" class="records-list"></div>
+            </div>
+
+            <!-- 动作库标签页 -->
+            <div id="exercises-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>动作库</h2>
+                    <button id="add-exercise-btn" class="btn btn-primary">+ 添加动作</button>
+                </div>
+                
+                <!-- 动作列表 -->
+                <div id="exercises-list" class="exercises-list"></div>
+            </div>
+
+            <!-- 数据统计标签页 -->
+            <div id="stats-tab" class="tab-content">
+                <h2>数据统计</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>总训练次数</h3>
+                        <p id="total-sessions" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>本周训练</h3>
+                        <p id="week-sessions" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>最常用动作</h3>
+                        <p id="top-exercise" class="stat-text">-</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="workout-chart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 添加/编辑记录模态框 -->
+    <div id="record-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">添加训练记录</h2>
+            <form id="record-form">
+                <input type="hidden" id="record-id">
+                <div class="form-group">
+                    <label for="record-date">日期</label>
+                    <input type="date" id="record-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="record-exercise">动作</label>
+                    <select id="record-exercise" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="record-sets">组数</label>
+                    <input type="number" id="record-sets" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="record-reps">次数</label>
+                    <input type="number" id="record-reps" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="record-weight">重量(kg)</label>
+                    <input type="number" id="record-weight" min="0" step="0.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="record-notes">备注</label>
+                    <textarea id="record-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-record">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加/编辑动作模态框 -->
+    <div id="exercise-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="exercise-modal-title">添加动作</h2>
+            <form id="exercise-form">
+                <input type="hidden" id="exercise-id">
+                <div class="form-group">
+                    <label for="exercise-name">动作名称</label>
+                    <input type="text" id="exercise-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="exercise-category">分类</label>
+                    <select id="exercise-category" required>
+                        <option value="胸部">胸部</option>
+                        <option value="背部">背部</option>
+                        <option value="肩部">肩部</option>
+                        <option value="手臂">手臂</option>
+                        <option value="腿部">腿部</option>
+                        <option value="核心">核心</option>
+                        <option value="有氧">有氧</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exercise-description">描述</label>
+                    <textarea id="exercise-description" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-exercise">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

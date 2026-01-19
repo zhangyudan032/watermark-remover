@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片/视频去水印工具</title>
+    <link rel="stylesheet" href="watermark_remover.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖼️ 图片/视频去水印工具</h1>
+            <p class="subtitle">上传图片或视频，智能去除水印</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <h3>拖拽文件到此处或点击上传</h3>
+                    <p>支持图片格式：JPG, PNG, GIF, BMP, WEBP</p>
+                    <p>支持视频格式：MP4, AVI, MOV, MKV</p>
+                    <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        选择文件
+                    </button>
+                </div>
+            </div>
+
+            <!-- 文件列表 -->
+            <div class="files-section" id="filesSection" style="display: none;">
+                <h2>待处理文件</h2>
+                <div class="files-list" id="filesList"></div>
+                <div class="actions">
+                    <button class="btn btn-secondary" id="clearBtn">清空列表</button>
+                    <button class="btn btn-primary" id="processBtn">开始处理</button>
+                </div>
+            </div>
+
+            <!-- 处理结果 -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>处理结果</h2>
+                <div class="results-list" id="resultsList"></div>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">处理中...</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>提示：去水印效果取决于水印的位置和复杂度，部分水印可能无法完全去除</p>
+        </footer>
+    </div>
+
+    <script src="watermark_remover.js"></script>
+</body>
+</html>
